@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Aula 7 - Personagem com quatro animações</title>
+    <style>        body { margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+               font-family: 'Trebuchet MS', Arial, sans-serif; background: #1d1626; color: #fff; }
+        canvas { border: 3px solid #c9a7ff; border-radius: 8px; image-rendering: pixelated; max-width: 95vw; }
+        kbd { background: #ffcde2; color: #2b2233; border-radius: 4px; padding: 0 5px; font-weight: bold; }
+</style>
+</head>
+<body>
+    <h1>Exercício 1 · Personagem com 4 animações</h1>
+    <canvas id="tela" width="640" height="420" tabindex="0"></canvas>
+    <p><kbd>←</kbd> <kbd>→</kbd> andar · <kbd>↑</kbd> pular · <kbd>Espaço</kbd> atacar · parada = animação "parado"</p>
+    <script src="teclado.js"></script>
+    <script src="spritesheet.js"></script>
+    <script src="personagem.js"></script>
+    <script>        var canvas = document.getElementById('tela');
+        var ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        var teclado = new Teclado(document);
+        var imagem = new Image();
+        var mel, vitrine = [];
+        var NOMES = ['Parado (4)', 'Andando (8)', 'Pulando (4)', 'Atacando (6)'];
+
+        imagem.onload = function () {
+            mel = new Personagem(ctx, teclado, imagem);
+            teclado.disparou(ESPACO, function () { mel.atacar(); });
+            for (var i = 0; i < 4; i++) {
+                var s = new Spritesheet(ctx, imagem, 4, 8, QUADROS);
+                s.mudarAnimacao(i, INTERVALOS[i]);
+                vitrine.push(s);
+            }
+            requestAnimationFrame(loop);
+        };
+        imagem.src = 'personagem-spritesheet.png';
+
+        function loop() {
+            mel.atualizar();
+            ctx.fillStyle = '#3d2b56';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ff8fc0';
+            ctx.fillRect(0, 232, canvas.width, 8);
+            mel.desenhar();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Trebuchet MS';
+            ctx.fillText('Animação atual: ' + NOMES[mel.sheet.linha] + ' · quadro ' + (mel.sheet.coluna + 1), 12, 24);
+
+            ctx.fillStyle = '#2b2233';
+            ctx.fillRect(0, 250, canvas.width, 170);
+            for (var i = 0; i < 4; i++) {
+                vitrine[i].proximoQuadro();
+                vitrine[i].desenhar(48 + i * 150, 290);
+                ctx.fillStyle = '#c9a7ff';
+                ctx.font = '14px Trebuchet MS';
+                ctx.fillText(NOMES[i], 40 + i * 150, 380);
+            }
+            requestAnimationFrame(loop);
+        }
+</script>
+</body>
+</html>

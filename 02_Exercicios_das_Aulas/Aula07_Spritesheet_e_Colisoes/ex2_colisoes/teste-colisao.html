@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Aula 7 - Colisões em jogos 2D</title>
+    <style>        body { margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+               font-family: 'Trebuchet MS', Arial, sans-serif; background: #1d1626; color: #fff; }
+        canvas { border: 3px solid #c9a7ff; border-radius: 8px; image-rendering: pixelated; max-width: 95vw; }
+        kbd { background: #ffcde2; color: #2b2233; border-radius: 4px; padding: 0 5px; font-weight: bold; }
+</style>
+</head>
+<body>
+    <h1>Exercício 2 · Colisões AABB</h1>
+    <canvas id="tela" width="640" height="420" tabindex="0"></canvas>
+    <p>Setas movem a Mel. Encostar na nuvem tira 1 vida; pegar a estrela dá 10 pontos.
+       Hitbox verde = sem colisão · vermelha = colidindo. <kbd>R</kbd> recomeça.</p>
+    <script src="teclado.js"></script>
+    <script src="spritesheet.js"></script>
+    <script src="colisor.js"></script>
+    <script src="personagem.js"></script>
+    <script src="inimigo.js"></script>
+    <script>        var canvas = document.getElementById('tela');
+        var ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        var teclado = new Teclado(document);
+        var imgs = { mel: new Image(), nuvem: new Image(), estrela: new Image() };
+        var carregadas = 0, mel, nuvens, estrela, pontos = 0, aviso = 0;
+
+        Object.keys(imgs).forEach(function (k) {
+            imgs[k].onload = function () { if (++carregadas === 3) comecar(); };
+        });
+        imgs.mel.src = 'personagem-spritesheet.png';
+        imgs.nuvem.src = 'nuvem.png';
+        imgs.estrela.src = 'powerup.png';
+
+        function comecar() {
+            mel = new Personagem(ctx, teclado, imgs.mel);
+            nuvens = [new Inimigo(ctx, imgs.nuvem, 100, 120, 2), new Inimigo(ctx, imgs.nuvem, 400, 300, -3)];
+            estrela = { x: 520, y: 80, sheet: new Spritesheet(ctx, imgs.estrela, 1, 4, [4]) };
+            pontos = 0;
+            requestAnimationFrame(loop);
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.keyCode === 82 && mel.vidas <= 0) { mel.vidas = 3; mel.x = 60; mel.y = 260; pontos = 0; }
+        });
+
+        function loop() {
+            var acabou = mel.vidas <= 0;
+            if (!acabou) {
+                mel.atualizar();
+                nuvens.forEach(function (n) { n.atualizar(); });
+            }
+            estrela.sheet.proximoQuadro();
+
+            var hm = mel.hitbox();
+            var he = { x: estrela.x + 4, y: estrela.y + 4, largura: 24, altura: 24 };
+            var tocandoAlguma = false;
+
+            nuvens.forEach(function (n) {
+                if (Colisor.colidem(hm, n.hitbox())) {
+                    tocandoAlguma = true;
+                    if (mel.invencivel === 0 && !acabou) {
+                        mel.vidas--;
+                        mel.invencivel = 60;
+                        aviso = 40;
+                    }
+                }
+            });
+
+            var pegouEstrela = Colisor.colidem(hm, he);
+            if (pegouEstrela && !acabou) {
+                pontos += 10;
+                estrela.x = 40 + Math.random() * 540;
+                estrela.y = 60 + Math.random() * 320;
+            }
+
+            ctx.fillStyle = '#3d2b56';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            estrela.sheet.desenhar(estrela.x, estrela.y);
+            nuvens.forEach(function (n) { n.desenhar(); });
+            mel.desenhar();
+
+            nuvens.forEach(function (n) { Colisor.desenharHitbox(ctx, n.hitbox(), Colisor.colidem(hm, n.hitbox())); });
+            Colisor.desenharHitbox(ctx, he, pegouEstrela);
+            Colisor.desenharHitbox(ctx, hm, tocandoAlguma);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px Trebuchet MS';
+            ctx.fillText('Vidas: ' + mel.vidas + '    Pontos: ' + pontos, 12, 26);
+            if (aviso > 0) {
+                aviso--;
+                ctx.fillStyle = '#ff3b5c';
+                ctx.fillText('Colisão! -1 vida', 260, 26);
+            }
+            if (acabou) {
+                ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#ff8fc0';
+                ctx.font = 'bold 32px Trebuchet MS';
+                ctx.fillText('Sem vidas! Aperte R', 170, 210);
+            }
+            requestAnimationFrame(loop);
+        }
+</script>
+</body>
+</html>

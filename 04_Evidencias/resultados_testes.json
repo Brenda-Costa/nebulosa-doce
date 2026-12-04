@@ -1,0 +1,244 @@
+{
+  "data": "04/12/2026 20:07",
+  "navegador": "Microsoft Edge (headless)",
+  "testes": [
+    {
+      "funcionalidade": "Tela de carregamento",
+      "procedimento": "Abrir o jogo com a rede lenta simulada e observar a barra",
+      "esperado": "Barra e porcentagem sobem até 100% e o menu aparece",
+      "observado": "Barra registrada em 6%; depois estado = menu",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Tela inicial",
+      "procedimento": "Esperar o carregamento terminar",
+      "esperado": "Logotipo, história, botão Jogar, instruções e Top 5 visíveis",
+      "observado": "Tela inicial visível com botão Jogar",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Botão Jogar",
+      "procedimento": "Clicar em Jogar",
+      "esperado": "Partida começa com 3 vidas e 0 pontos",
+      "observado": "estado=jogando, vidas=3, pontos=0, loop ligado=True",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Movimento nos 4 sentidos",
+      "procedimento": "Segurar cada seta por 0,25 s",
+      "esperado": "Esquerda/direita mudam o X; cima/baixo mudam o Y",
+      "observado": "deslocamentos (x, y): Left [-70, 0], Right [70, 0], Up [0, -72], Down [0, 70]",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Limites da tela",
+      "procedimento": "Segurar cada seta por 2,2 s até a borda",
+      "esperado": "x entre 0 e 416; y entre 40 (abaixo do painel) e 576",
+      "observado": "esquerda x=0, direita x=416, cima y=40, baixo y=576",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Velocidade da nave (sem loop duplicado)",
+      "procedimento": "Segurar a seta direita por 0,5 s e medir quanto a nave andou",
+      "esperado": "Cerca de 280 px/s (com dois loops seria o dobro)",
+      "observado": "280 px/s",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Disparo pela barra de espaço",
+      "procedimento": "Apertar Espaço uma vez",
+      "esperado": "Sai 1 tiro; ao passar do topo da tela ele é removido",
+      "observado": "tiros: antes 0, depois 1, 1,6 s depois 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Um tiro por toque",
+      "procedimento": "Segurar Espaço por 0,6 s",
+      "esperado": "Só 1 tiro (não dispara sem parar)",
+      "observado": "1 tiro(s) criados",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Colisão tiro x nuvem (AABB)",
+      "procedimento": "Colocar uma nuvem cinza acima da nave e atirar",
+      "esperado": "A nuvem explode e soma 10 pontos",
+      "observado": "pontos 0 -> 10; nuvens na tela: 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Nuvem de trovão (2 tiros)",
+      "procedimento": "Colocar uma nuvem roxa acima da nave e atirar duas vezes",
+      "esperado": "Continua no 1º tiro; explode no 2º e soma 20 pontos",
+      "observado": "após 1º tiro: pontos 10, nuvens 1; após 2º: pontos 30, nuvens 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Animação de explosão",
+      "procedimento": "Derrubar uma nuvem e observar",
+      "esperado": "Explosão de 8 quadros aparece e é removida no fim",
+      "observado": "explosões na tela: 1 logo após o acerto, 0 0,8 s depois",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Colisão nave x nuvem e vidas",
+      "procedimento": "Colocar uma nuvem em cima da nave; repetir logo em seguida",
+      "esperado": "Perde 1 vida e fica 2 s piscando sem levar novo dano",
+      "observado": "vidas 3 -> 2; invencível por 1.7 s; segunda nuvem logo depois: vidas = 2",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Remoção de nuvens fora da tela",
+      "procedimento": "Criar nuvem no fim da tela descendo",
+      "esperado": "Sai da animação e do colisor",
+      "observado": "nuvens (animação/colisor): 0/0",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Fundo com parallax",
+      "procedimento": "Medir quanto cada camada do fundo andou em 1 s",
+      "esperado": "4 camadas em velocidades diferentes (estrelas < nuvens < arco-íris < doces)",
+      "observado": "camadas andaram 25, 57, 89 e 152 px",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Coleta do power-up",
+      "procedimento": "Deixar o coração-estrela cair sobre a nave",
+      "esperado": "Disparo duplo ativo com 10 s e indicador na tela",
+      "observado": "tempo restante logo após coletar: 9.7 s",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Disparo duplo",
+      "procedimento": "Apertar Espaço com o power-up ativo",
+      "esperado": "Saem 2 tiros ao mesmo tempo",
+      "observado": "2 tiros na tela",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Pausa (Enter)",
+      "procedimento": "Apertar Enter, esperar 2 s",
+      "esperado": "Tela de pausa; nada se move e o tempo do power-up não diminui",
+      "observado": "estado=pausado; tempo do power-up 8.46 s -> 8.46 s após 2 s",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Retomar a pausa",
+      "procedimento": "Apertar Enter de novo",
+      "esperado": "Jogo volta a rodar",
+      "observado": "estado=jogando",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Fim do power-up após 10 s",
+      "procedimento": "Esperar o tempo acabar e atirar",
+      "esperado": "Volta ao disparo simples (1 tiro) e o indicador some",
+      "observado": "tempo restante = 0; tiros após apertar Espaço: 1",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Botão de som",
+      "procedimento": "Clicar em Som duas vezes",
+      "esperado": "Desliga (trilha pausa, preferência salva) e liga de novo",
+      "observado": "1º clique: mudo=True, salvo='sim', trilha pausada=True; 2º clique: mudo=False, trilha pausada=False",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Trilha sonora",
+      "procedimento": "Verificar a trilha durante a partida",
+      "esperado": "Trilha carregada e em loop",
+      "observado": "duração 30.0 s, loop=True",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Partida jogada pelas setas e Espaço",
+      "procedimento": "Jogar 12 s movendo a nave até as nuvens e atirando",
+      "esperado": "Pontos sobem com os acertos; painel mostra vidas, pontos e nível",
+      "observado": "pontos=180, vidas=1, nível=3",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Velocidade aumenta com o tempo (melhoria nossa)",
+      "procedimento": "Comparar a velocidade do jogo com 3 s de diferença",
+      "esperado": "Multiplicador sobe 0,012 por segundo vivo",
+      "observado": "aos 47.6 s: 1.571x; aos 50.6 s: 1.607x",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Céu diferente a cada nível (melhoria nossa)",
+      "procedimento": "Adiantar o tempo vivo para 61 s",
+      "esperado": "Nível 4, céu 'Céu de Algodão' (azul) com arco-íris aparecendo",
+      "observado": "nível=4, céu='Céu de Algodão', cor do topo=[130, 196, 250], arco-íris=0.59",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Game Over",
+      "procedimento": "Perder a última vida",
+      "esperado": "Explosão da nave e depois a tela de fim de jogo; o loop para",
+      "observado": "logo após a batida: terminando; depois: estado=fim, tela visível=True, loop ligado=False",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Ranking: salvar e tratar o nome",
+      "procedimento": "Digitar '<b>Ana</b>' e apertar Enter 2 vezes",
+      "esperado": "Salva 1 registro só, sem os símbolos < e > (o nome não vira código)",
+      "observado": "registros: 1; nome salvo: 'bAna/b'; pontos: 190 (partida: 190)",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Nome vazio ou comprido",
+      "procedimento": "Testar a limpeza do nome com '   ' e '  Maria   Luiza Souza '",
+      "esperado": "Vazio vira 'Jogador'; espaços extras somem; corta em 10 caracteres",
+      "observado": "'Jogador' e 'Maria Luiz'",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Ranking: só os 5 melhores",
+      "procedimento": "Adicionar mais 7 pontuações pelo console",
+      "esperado": "Lista com 5 registros, do maior para o menor",
+      "observado": "pontos guardados: [900, 700, 400, 190, 120]",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Ranking com dado inválido",
+      "procedimento": "Gravar um texto inválido no localStorage e recarregar o ranking",
+      "esperado": "O jogo não quebra; ranking começa vazio",
+      "observado": "registros lidos: 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Reiniciar a partida",
+      "procedimento": "Clicar em 'Jogar de novo' depois do Game Over",
+      "esperado": "Pontos 0, 3 vidas, sem power-up, sem objetos da partida anterior e um loop só",
+      "observado": "estado=jogando, pontos=0, vidas=3, duplo=0, objetos antigos=0, processamentos=2, velocidade=280 px/s",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Pausa pela tecla P",
+      "procedimento": "Apertar P duas vezes",
+      "esperado": "Pausa e retoma",
+      "observado": "após 1º P: pausado; após 2º: jogando",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Renderização nítida (melhoria nossa)",
+      "procedimento": "Comparar os pixels do canvas com o tamanho dele na tela",
+      "esperado": "Canvas com a mesma quantidade de pixels que ocupa na tela (sem esticar)",
+      "observado": "canvas 480 px de largura; na tela 472 px x densidade 1",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Console do navegador",
+      "procedimento": "Ler os erros/avisos registrados durante todos os testes",
+      "esperado": "Nenhum erro",
+      "observado": "nenhum erro",
+      "situacao": "Aprovado"
+    },
+    {
+      "funcionalidade": "Adaptação a telas menores (melhoria nossa)",
+      "procedimento": "Abrir com a tela de 390 x 844 px",
+      "esperado": "O jogo cabe na largura e mantém a proporção 3:4",
+      "observado": "largura da área do jogo = 359 px",
+      "situacao": "Aprovado"
+    }
+  ]
+}

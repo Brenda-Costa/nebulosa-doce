@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebulosa Doce - Primeira página do projeto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <img src="img/logo.png" alt="Nebulosa Doce" class="logo">
+        <p>Aula 1 · Primeira página do projeto de jogo</p>
+    </header>
+
+    <main class="conteudo">
+
+        <section class="area-jogo">
+            <canvas id="tela" width="480" height="320">Seu navegador não suporta Canvas.</canvas>
+        </section>
+
+        <section class="painel">
+            <h2>Identifique-se</h2>
+            <form id="formJogador" novalidate>
+                <label for="nome">Nome do jogador</label>
+                <input type="text" id="nome" name="nome" maxlength="12" placeholder="Ex.: Pipoca" required>
+                <small class="erro" id="erroNome"></small>
+
+                <label for="dificuldade">Dificuldade</label>
+                <select id="dificuldade" name="dificuldade" required>
+                    <option value="">Escolha...</option>
+                    <option value="facil">Fácil</option>
+                    <option value="normal">Normal</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+                <small class="erro" id="erroDificuldade"></small>
+
+                <button type="submit" class="botao">Iniciar</button>
+            </form>
+            <p class="mensagem" id="mensagem"></p>
+        </section>
+    </main>
+
+    <footer class="rodape">Projeto de extensão GameDev Web · UNISUAM · 2026</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

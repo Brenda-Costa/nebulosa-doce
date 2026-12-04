@@ -1,0 +1,90 @@
+{
+  "data": "04/12/2026 20:08",
+  "testes": [
+    {
+      "exercicio": "Aula 1 - página e formulário",
+      "observado": "erros com campos vazios: ['Digite um nome com pelo menos 2 letras.', 'Escolha uma dificuldade.']; depois: 'Tudo pronto, Pipoca! Dificuldade: Normal.'",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 2 - bandeira (cores conferidas por pixel)",
+      "observado": "{\"canto\": [0, 156, 59], \"losango\": [255, 223, 0], \"circulo\": [0, 39, 118], \"faixa\": [255, 223, 0]}",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 3 - nave e asteroide",
+      "observado": "posições [321, 214] -> [3, 62]; perto da borda as velocidades viraram [-3, -2]",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 4 - três bolas e nave",
+      "observado": "4 objetos; mudaram de posição: True; continuam dentro do canvas após 6 s: True",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 5 - demo 1 personagem controlável",
+      "observado": "[288, 168] -> [576, 0]; segurando ← até a borda: x = 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 5 - demo 2 colisão e pontuação",
+      "observado": "pontos depois das batidas na plataforma: 2",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 5 - demo 3 herói atirador",
+      "observado": "olhando p/ direita: tiro com velocidade 9; virou p/ esquerda: tiro com velocidade -9; tiros após 2 s: 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 6 - ex1_personagem_e_cenario",
+      "observado": "quadro 2 -> 1",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 6 - ex2_nave_animada",
+      "observado": "quadro 3 -> 2",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 6 - ex3_carro_rodas",
+      "observado": "quadro 6 -> 4",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 6 - demo laser",
+      "observado": "1 laser(s) subindo; quadro atual da animação: [1]",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 6 - demo explosão",
+      "observado": "1 explosões animando (automáticas + clique)",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 7 - 4 animações",
+      "observado": "linha da spritesheet usada em cada estado: {'parado': 0, 'andando': 1, 'pulando': 2, 'atacando': 3}",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 7 - colisão AABB",
+      "observado": "vidas 3 -> 2 ao encostar na nuvem",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 7 - coleta de item",
+      "observado": "pontos 0 -> 10",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Aula 8 - fundo, nave e disparos",
+      "observado": "emenda do fundo 387 -> 336; tiros na tela 3, 2 s depois 0",
+      "situacao": "Aprovado"
+    },
+    {
+      "exercicio": "Console (todos os exercícios)",
+      "observado": "nenhum erro",
+      "situacao": "Aprovado"
+    }
+  ]
+}

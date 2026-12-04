@@ -1,0 +1,353 @@
+:root {
+    --rosa: #ff8fc0;
+    --rosa-escuro: #e25694;
+    --rosa-claro: #ffcde2;
+    --lilas: #c9a7ff;
+    --lilas-escuro: #8c64d6;
+    --preto: #2b2233;
+    --amarelo: #ffe478;
+    --fundo: #1d1626;
+    --fonte: 'Fredoka', 'Trebuchet MS', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--fonte);
+    color: #fff;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255, 143, 192, 0.25), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(201, 167, 255, 0.25), transparent 45%),
+        var(--fundo);
+}
+
+.pagina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+}
+
+.moldura {
+    position: relative;
+    width: min(480px, 92vw, calc((100vh - 120px) * 0.75));
+    aspect-ratio: 3 / 4;
+    border: 4px solid var(--preto);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 4px var(--rosa), 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--preto);
+    outline: none;
+}
+
+.tela {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+    text-align: center;
+    overflow-y: auto;
+}
+
+.tela[hidden] {
+    display: none;
+}
+
+.tela-escura {
+    background: rgba(29, 22, 38, 0.82);
+}
+
+#telaCarregando {
+    background: var(--preto);
+}
+
+.titulo-carregando {
+    font-size: 1.3rem;
+    color: var(--rosa-claro);
+}
+
+.barra {
+    width: 70%;
+    height: 18px;
+    border: 3px solid var(--rosa);
+    border-radius: 10px;
+    background: #3d2b56;
+    overflow: hidden;
+}
+
+.barra-cheia {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--rosa), var(--lilas));
+    transition: width 0.2s;
+}
+
+.logo {
+    width: 80%;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    50% { transform: translateY(-6px); }
+}
+
+.historia {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: #f3eaff;
+    text-shadow: 0 2px 0 var(--preto);
+}
+
+.historia strong {
+    color: var(--rosa-claro);
+}
+
+.titulo-tela {
+    margin: 0;
+    font-size: 2.2rem;
+    color: var(--rosa);
+    text-shadow: 3px 3px 0 var(--preto);
+}
+
+.pontuacao-final {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.pontuacao-final strong {
+    font-size: 1.8rem;
+    color: var(--amarelo);
+}
+
+#msgRanking {
+    margin: 0;
+    color: var(--lilas);
+}
+
+.caixas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+}
+
+.caixa {
+    width: 100%;
+    padding: 10px 12px;
+    border: 3px solid var(--preto);
+    border-radius: 12px;
+    background: rgba(43, 34, 51, 0.85);
+    text-align: left;
+}
+
+.caixa h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--lilas);
+}
+
+.controles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    line-height: 1.9;
+}
+
+.dica {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: var(--rosa-claro);
+}
+
+kbd {
+    display: inline-block;
+    min-width: 22px;
+    padding: 0 5px;
+    margin-right: 2px;
+    border: 2px solid var(--preto);
+    border-radius: 6px;
+    background: var(--rosa-claro);
+    color: var(--preto);
+    font-family: var(--fonte);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.ranking {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.ranking li {
+    display: flex;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px dashed rgba(201, 167, 255, 0.3);
+}
+
+.ranking .posicao {
+    width: 26px;
+    color: var(--rosa);
+    font-weight: 700;
+}
+
+.ranking .nome {
+    flex: 1;
+}
+
+.ranking .pontos {
+    color: var(--amarelo);
+    font-weight: 700;
+}
+
+.ranking .vazio {
+    border: 0;
+    font-size: 0.8rem;
+    color: var(--rosa-claro);
+}
+
+.form-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.form-ranking[hidden] {
+    display: none;
+}
+
+.linha-form {
+    display: flex;
+    gap: 8px;
+}
+
+.form-ranking input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 3px solid var(--preto);
+    border-radius: 10px;
+    font-family: var(--fonte);
+    font-size: 1rem;
+}
+
+.form-ranking input:focus {
+    outline: 3px solid var(--rosa);
+}
+
+.botao {
+    padding: 8px 22px;
+    border: 3px solid var(--preto);
+    border-radius: 12px;
+    background: var(--lilas);
+    color: var(--preto);
+    font-family: var(--fonte);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--preto);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--preto);
+}
+
+.botao:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--preto);
+}
+
+.botao:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 2px;
+}
+
+.botao:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+}
+
+.botao-principal {
+    background: var(--rosa);
+    font-size: 1.25rem;
+    padding: 10px 34px;
+}
+
+.botao-pequeno {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+}
+
+.barra-controles {
+    display: flex;
+    gap: 10px;
+}
+
+.aviso-teclado {
+    display: none;
+    margin: 0;
+    color: var(--rosa-claro);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.rodape {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .caixas {
+        grid-template-columns: 1fr;
+    }
+
+    .historia {
+        font-size: 0.8rem;
+    }
+
+    .aviso-teclado {
+        display: block;
+    }
+}
+
+@media (max-height: 720px) {
+    .tela {
+        gap: 8px;
+    }
+
+    .historia,
+    .controles {
+        font-size: 0.78rem;
+    }
+
+    .caixa h2 {
+        font-size: 0.9rem;
+    }
+}

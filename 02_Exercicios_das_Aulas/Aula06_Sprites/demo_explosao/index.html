@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Aula 6 - Demonstração · Sprite de explosão</title>
+    <style>        body { margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+               font-family: 'Trebuchet MS', Arial, sans-serif; background: #1d1626; color: #fff; }
+        canvas { border: 3px solid #ff8fc0; border-radius: 8px; image-rendering: pixelated; max-width: 95vw; }
+</style>
+</head>
+<body>
+    <h1>Demonstração · Sprite de explosão</h1>
+    <canvas id="tela" width="480" height="360"></canvas>
+    <p>explosao.png: 8 quadros de 32 x 32 (camadas centro, brilho, partículas e fumaça). Clique na tela para explodir.</p>
+    <script src="spritesheet.js"></script>
+    <script src="explosao.js"></script>
+</body>
+</html>

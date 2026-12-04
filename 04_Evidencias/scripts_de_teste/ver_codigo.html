@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Visualizador de código</title>
+<style>
+    body { margin: 0; background: #1e1b26; font-family: Consolas, monospace; color: #e8e3f3; }
+    .barra { padding: 8px 14px; background: #2b2233; color: #ff8fc0; font: bold 14px 'Segoe UI', sans-serif; }
+    pre { margin: 0; padding: 10px 0; font-size: 13px; line-height: 1.45; }
+    .l { display: block; padding: 0 14px; white-space: pre; }
+    .n { display: inline-block; width: 34px; color: #6b6280; text-align: right; margin-right: 14px; user-select: none; }
+    .c { color: #7f8c6a; font-style: italic; }
+    .s { color: #ffd479; }
+    .k { color: #c9a7ff; }
+    .t { color: #ff8fc0; }
+    .num { color: #8fd3ff; }
+</style>
+</head>
+<body>
+<div class="barra" id="titulo"></div>
+<pre id="codigo"></pre>
+<script>
+    // Mostra um arquivo de código do projeto com números de linha e cores simples.
+    // Uso: ver_codigo.html?arquivo=/01_Jogo_Final/js/nave.js&de=1&ate=60
+    var p = new URLSearchParams(location.search);
+    var arquivo = p.get('arquivo');
+    var de = parseInt(p.get('de') || '1', 10);
+    var ate = parseInt(p.get('ate') || '99999', 10);
+    document.getElementById('titulo').textContent = arquivo + (p.get('de') ? '  (linhas ' + de + ' a ' + ate + ')' : '');
+
+    function escapar(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function colorir(linha, tipo) {
+        var t = escapar(linha);
+        if (tipo === 'js') {
+            var com = t.indexOf('//');
+            var resto = '';
+            if (com >= 0 && t.slice(0, com).split("'").length % 2 === 1) { resto = '<span class="c">' + t.slice(com) + '</span>'; t = t.slice(0, com); }
+            t = t.replace(/('[^']*')/g, '<span class="s">$1</span>')
+                 .replace(/\b(var|function|return|if|else|for|new|this|true|false|null|typeof|instanceof)\b/g, '<span class="k">$1</span>')
+                 .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="num">$1</span>');
+            return t + resto;
+        }
+        if (tipo === 'css') {
+            if (/^\s*\/\*/.test(linha)) return '<span class="c">' + t + '</span>';
+            return t.replace(/([a-z-]+)(\s*:)/g, '<span class="k">$1</span>$2').replace(/(#[0-9a-fA-F]{3,6})/g, '<span class="s">$1</span>');
+        }
+        if (/^\s*&lt;!--/.test(t)) return '<span class="c">' + t + '</span>';
+        return t.replace(/(&lt;\/?)([a-z0-9]+)/g, '$1<span class="t">$2</span>').replace(/(&quot;|")([^"]*)(")/g, '<span class="s">"$2"</span>');
+    }
+    fetch(arquivo).then(function (r) { return r.text(); }).then(function (texto) {
+        var tipo = /\.js$/.test(arquivo) ? 'js' : (/\.css$/.test(arquivo) ? 'css' : 'html');
+        var linhas = texto.replace(/\r/g, '').split('\n');
+        var html = '';
+        for (var i = de; i <= Math.min(ate, linhas.length); i++) {
+            html += '<span class="l"><span class="n">' + i + '</span>' + colorir(linhas[i - 1], tipo) + '</span>';
+        }
+        document.getElementById('codigo').innerHTML = html;
+        document.body.setAttribute('data-pronto', '1');
+    });
+</script>
+</body>
+</html>

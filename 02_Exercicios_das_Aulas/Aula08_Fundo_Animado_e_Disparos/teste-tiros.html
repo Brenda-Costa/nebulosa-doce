@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Aula 8 - Fundo animado, nave e disparos</title>
+    <style>        body { margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+               font-family: 'Trebuchet MS', Arial, sans-serif; background: #1d1626; color: #fff; }
+        canvas { border: 3px solid #ff8fc0; border-radius: 8px; image-rendering: pixelated; max-height: 80vh; }
+</style>
+</head>
+<body>
+    <h1>Aula 8 · Fundo animado com disparos</h1>
+    <canvas id="tela" width="480" height="640" tabindex="0"></canvas>
+    <p>Setas movem a nave nos eixos X e Y · Espaço atira · o fundo rola sem parar.</p>
+    <script src="teclado.js"></script>
+    <script src="animacao.js"></script>
+    <script src="fundo.js"></script>
+    <script src="nave.js"></script>
+    <script src="tiro.js"></script>
+    <script>        var canvas = document.getElementById('tela');
+        var ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        var teclado = new Teclado(document);
+        var animacao = new Animacao(ctx);
+
+        var imgFundo = new Image(), imgNave = new Image(), imgTiro = new Image();
+        var carregadas = 0;
+        function pronto() {
+            if (++carregadas < 3) return;
+
+            animacao.novoSprite(new Fundo(ctx, imgFundo, 3));
+            var nave = new Nave(ctx, teclado, imgNave, imgTiro, animacao);
+            animacao.novoSprite(nave);
+            teclado.disparou(ESPACO, function () { nave.atirar(); });
+            animacao.ligar();
+        }
+        imgFundo.onload = imgNave.onload = imgTiro.onload = pronto;
+        imgFundo.src = 'img/fundo.png';
+        imgNave.src = 'img/nave_frames.png';
+        imgTiro.src = 'img/laser.png';
+</script>
+</body>
+</html>
