@@ -1,5 +1,5 @@
 {
-  "data": "04/12/2026 20:07",
+  "data": "04/12/2026 20:45",
   "navegador": "Microsoft Edge (headless)",
   "testes": [
     {
@@ -27,7 +27,7 @@
       "funcionalidade": "Movimento nos 4 sentidos",
       "procedimento": "Segurar cada seta por 0,25 s",
       "esperado": "Esquerda/direita mudam o X; cima/baixo mudam o Y",
-      "observado": "deslocamentos (x, y): Left [-70, 0], Right [70, 0], Up [0, -72], Down [0, 70]",
+      "observado": "deslocamentos (x, y): Left [-70, 0], Right [70, 0], Up [0, -70], Down [0, 72]",
       "situacao": "Aprovado"
     },
     {
@@ -153,21 +153,21 @@
       "funcionalidade": "Partida jogada pelas setas e Espaço",
       "procedimento": "Jogar 12 s movendo a nave até as nuvens e atirando",
       "esperado": "Pontos sobem com os acertos; painel mostra vidas, pontos e nível",
-      "observado": "pontos=180, vidas=1, nível=3",
+      "observado": "pontos=200, vidas=1, nível=3",
       "situacao": "Aprovado"
     },
     {
       "funcionalidade": "Velocidade aumenta com o tempo (melhoria nossa)",
       "procedimento": "Comparar a velocidade do jogo com 3 s de diferença",
       "esperado": "Multiplicador sobe 0,012 por segundo vivo",
-      "observado": "aos 47.6 s: 1.571x; aos 50.6 s: 1.607x",
+      "observado": "aos 47.7 s: 1.572x; aos 50.7 s: 1.608x",
       "situacao": "Aprovado"
     },
     {
       "funcionalidade": "Céu diferente a cada nível (melhoria nossa)",
       "procedimento": "Adiantar o tempo vivo para 61 s",
       "esperado": "Nível 4, céu 'Céu de Algodão' (azul) com arco-íris aparecendo",
-      "observado": "nível=4, céu='Céu de Algodão', cor do topo=[130, 196, 250], arco-íris=0.59",
+      "observado": "nível=4, céu='Céu de Algodão', cor do topo=[131, 196, 250], arco-íris=0.59",
       "situacao": "Aprovado"
     },
     {
@@ -181,7 +181,7 @@
       "funcionalidade": "Ranking: salvar e tratar o nome",
       "procedimento": "Digitar '<b>Ana</b>' e apertar Enter 2 vezes",
       "esperado": "Salva 1 registro só, sem os símbolos < e > (o nome não vira código)",
-      "observado": "registros: 1; nome salvo: 'bAna/b'; pontos: 190 (partida: 190)",
+      "observado": "registros: 1; nome salvo: 'bAna/b'; pontos: 200 (partida: 200)",
       "situacao": "Aprovado"
     },
     {
@@ -195,7 +195,7 @@
       "funcionalidade": "Ranking: só os 5 melhores",
       "procedimento": "Adicionar mais 7 pontuações pelo console",
       "esperado": "Lista com 5 registros, do maior para o menor",
-      "observado": "pontos guardados: [900, 700, 400, 190, 120]",
+      "observado": "pontos guardados: [900, 700, 400, 200, 120]",
       "situacao": "Aprovado"
     },
     {
@@ -223,7 +223,7 @@
       "funcionalidade": "Renderização nítida (melhoria nossa)",
       "procedimento": "Comparar os pixels do canvas com o tamanho dele na tela",
       "esperado": "Canvas com a mesma quantidade de pixels que ocupa na tela (sem esticar)",
-      "observado": "canvas 480 px de largura; na tela 472 px x densidade 1",
+      "observado": "canvas 551 px de largura; na tela 551 px x densidade 1",
       "situacao": "Aprovado"
     },
     {
@@ -237,7 +237,7 @@
       "funcionalidade": "Adaptação a telas menores (melhoria nossa)",
       "procedimento": "Abrir com a tela de 390 x 844 px",
       "esperado": "O jogo cabe na largura e mantém a proporção 3:4",
-      "observado": "largura da área do jogo = 359 px",
+      "observado": "largura da área do jogo = 360 px",
       "situacao": "Aprovado"
     }
   ]

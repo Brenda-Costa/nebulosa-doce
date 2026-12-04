@@ -6,6 +6,7 @@ var ESPACO = 32;
 var ENTER = 13;
 var TECLA_P = 80;
 var TECLA_H = 72;
+var TECLA_F = 70;
 
 function Teclado(elemento) {
     this.elemento = elemento;

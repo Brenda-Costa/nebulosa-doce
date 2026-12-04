@@ -14,6 +14,7 @@
 <body>
     <main class="pagina">
 
+        <div class="palco" id="palco">
         <div class="moldura" id="moldura">
             <canvas id="canvas" width="480" height="640" tabindex="0" aria-label="Área do jogo Nebulosa Doce"></canvas>
 
@@ -40,6 +41,7 @@
                             <li><kbd>Espaço</kbd> atirar</li>
                             <li><kbd>Enter</kbd> ou <kbd>P</kbd> pausar</li>
                             <li><kbd>H</kbd> mostrar hitboxes</li>
+                            <li><kbd>F</kbd> tela cheia</li>
                         </ul>
                         <p class="dica">Nuvem cinza: 10 pontos. Nuvem roxa: 2 tiros, 20 pontos.</p>
                     </div>
@@ -76,10 +78,12 @@
                 <button class="botao" id="btnMenu">Menu</button>
             </section>
         </div>
+        </div>
 
         <div class="barra-controles">
             <button class="botao botao-pequeno" id="btnSom" aria-pressed="true">🔊 Som: ligado</button>
             <button class="botao botao-pequeno" id="btnPausar" disabled>Pausar (Enter)</button>
+            <button class="botao botao-pequeno" id="btnTelaCheia">⛶ Tela cheia (F)</button>
         </div>
         <p class="aviso-teclado">Este jogo é controlado pelo teclado. Jogue num computador.</p>
 

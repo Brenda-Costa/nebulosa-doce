@@ -4,6 +4,24 @@ var ALTURA_JOGO = 640;
 var canvas = document.getElementById('canvas');
 var contexto = canvas.getContext('2d');
 
+var palco = document.getElementById('palco');
+var moldura = document.getElementById('moldura');
+
+function ajustarTamanho() {
+    var outros = 0;
+    var pagina = palco.parentNode;
+    for (var i = 0; i < pagina.children.length; i++) {
+        var filho = pagina.children[i];
+        if (filho !== palco) outros += filho.offsetHeight + 10;
+    }
+    var k = Math.min((window.innerWidth - 24) / 488, (window.innerHeight - outros - 24) / 648);
+    k = Math.max(0.4, k);
+    moldura.style.transform = 'scale(' + k + ')';
+    palco.style.width = Math.round(480 * k + 8) + 'px';
+    palco.style.height = Math.round(640 * k + 8) + 'px';
+}
+ajustarTamanho();
+
 function ajustarResolucao() {
     var caixa = canvas.getBoundingClientRect();
     var dpr = window.devicePixelRatio || 1;
@@ -360,7 +378,21 @@ document.addEventListener('visibilitychange', function () {
     if (document.hidden && jogo.estado === 'jogando') jogo.alternarPausa();
 });
 
+function alternarTelaCheia() {
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+    }
+}
+clique('btnTelaCheia', alternarTelaCheia);
+teclado.disparou(TECLA_F, function () {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    alternarTelaCheia();
+});
+
 window.addEventListener('resize', function () {
+    ajustarTamanho();
     ajustarResolucao();
     if (jogo.estado === 'menu') jogo.desenharCapa();
     if (jogo.estado === 'pausado' || jogo.estado === 'fim') {
