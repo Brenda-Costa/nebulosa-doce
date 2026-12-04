@@ -20,21 +20,29 @@ function Fundo(contexto, imagem, velocidade) {
 }
 
 Fundo.prototype = {
-    atualizar: function (tempo) {
-        this.posicaoEmenda += this.velocidade * tempo;
+    escala: function () {
+        return Math.max(1, LARGURA_JOGO / (this.imagem.width / DENSIDADE));
+    },
 
-        if (this.posicaoEmenda >= this.altura) {
-            this.posicaoEmenda -= this.altura;
+    atualizar: function (tempo) {
+        var alturaTela = this.altura * this.escala();
+        this.posicaoEmenda += this.velocidade * tempo;
+        while (this.posicaoEmenda >= alturaTela) {
+            this.posicaoEmenda -= alturaTela;
         }
     },
 
     desenhar: function (ctx) {
         if (this.opacidade <= 0.01) return;
-        var y = this.posicaoEmenda;
+        var esc = this.escala();
+        var w = this.imagem.width / DENSIDADE * esc;
+        var h = this.altura * esc;
+        var x = (LARGURA_JOGO - w) / 2;
+        var y = this.posicaoEmenda % h;
         ctx.globalAlpha = this.opacidade;
 
-        ctx.drawImage(this.imagem, 0, y - this.altura, LARGURA_JOGO, this.altura);
-        ctx.drawImage(this.imagem, 0, y, LARGURA_JOGO, this.altura);
+        ctx.drawImage(this.imagem, x, y - h, w, h);
+        ctx.drawImage(this.imagem, x, y, w, h);
         ctx.globalAlpha = 1;
     }
 };

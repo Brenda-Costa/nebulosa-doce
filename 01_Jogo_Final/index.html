@@ -14,82 +14,85 @@
 <body>
     <main class="pagina">
 
-        <div class="palco" id="palco">
         <div class="moldura" id="moldura">
             <canvas id="canvas" width="480" height="640" tabindex="0" aria-label="Área do jogo Nebulosa Doce"></canvas>
 
             <section class="tela" id="telaCarregando">
-                <p class="titulo-carregando">Carregando a nebulosa...</p>
-                <div class="barra" aria-hidden="true"><div class="barra-cheia" id="barraProgresso"></div></div>
-                <p id="textoProgresso" role="status">0%</p>
+                <div class="conteudo">
+                    <p class="titulo-carregando">Carregando a nebulosa...</p>
+                    <div class="barra" aria-hidden="true"><div class="barra-cheia" id="barraProgresso"></div></div>
+                    <p id="textoProgresso" role="status">0%</p>
+                </div>
             </section>
 
             <section class="tela" id="telaInicial" hidden>
-                <img class="logo" src="img/logo.png" alt="Nebulosa Doce">
-                <p class="historia">
-                    Nuvens de tempestade rabugentas invadiram a Nebulosa Doce e querem apagar as estrelas.
-                    Pilote a <strong>Pipoca</strong>, derrube as nuvens com lasers de coração e
-                    pegue o <strong>coração-estrela</strong> para atirar em dobro!
-                </p>
-                <button class="botao botao-principal" id="btnJogar">Jogar</button>
+                <div class="conteudo">
+                    <img class="logo" src="img/logo.png" alt="Nebulosa Doce">
+                    <p class="historia">
+                        Nuvens de tempestade rabugentas invadiram a Nebulosa Doce e querem apagar as estrelas.
+                        Pilote a <strong>Pipoca</strong>, derrube as nuvens com lasers de coração e
+                        pegue o <strong>coração-estrela</strong> para atirar em dobro!
+                    </p>
+                    <button class="botao botao-principal" id="btnJogar">Jogar</button>
 
-                <div class="caixas">
-                    <div class="caixa">
-                        <h2>Como jogar</h2>
-                        <ul class="controles">
-                            <li><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> mover a nave</li>
-                            <li><kbd>Espaço</kbd> atirar</li>
-                            <li><kbd>Enter</kbd> ou <kbd>P</kbd> pausar</li>
-                            <li><kbd>H</kbd> mostrar hitboxes</li>
-                            <li><kbd>F</kbd> tela cheia</li>
-                        </ul>
-                        <p class="dica">Nuvem cinza: 10 pontos. Nuvem roxa: 2 tiros, 20 pontos.</p>
+                    <div class="caixas">
+                        <div class="caixa">
+                            <h2>Como jogar</h2>
+                            <ul class="controles">
+                                <li><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> mover a nave</li>
+                                <li><kbd>Espaço</kbd> atirar</li>
+                                <li><kbd>Enter</kbd> ou <kbd>P</kbd> pausar</li>
+                                <li><kbd>H</kbd> mostrar hitboxes</li>
+                                <li><kbd>F</kbd> tela cheia</li>
+                            </ul>
+                            <p class="dica">Nuvem cinza: 10 pontos. Nuvem roxa: 2 tiros, 20 pontos.</p>
+                        </div>
+                        <div class="caixa">
+                            <h2>Top 5</h2>
+                            <ol class="ranking" id="rankingInicial"></ol>
+                        </div>
                     </div>
-                    <div class="caixa">
-                        <h2>Top 5</h2>
-                        <ol class="ranking" id="rankingInicial"></ol>
-                    </div>
+                    <p class="aviso-teclado">Este jogo é controlado pelo teclado. Jogue num computador.</p>
+                    <p class="rodape">Projeto de extensão GameDev Web - UNISUAM - 2026 · Imagens e sons originais, feitos para o projeto</p>
                 </div>
             </section>
 
             <section class="tela tela-escura" id="telaPausa" hidden>
-                <h2 class="titulo-tela">Pausado</h2>
-                <p>Aperte <kbd>Enter</kbd> ou <kbd>P</kbd> para continuar.</p>
-                <button class="botao botao-principal" id="btnContinuar">Continuar</button>
-                <button class="botao" id="btnSairPausa">Voltar ao menu</button>
+                <div class="conteudo">
+                    <h2 class="titulo-tela">Pausado</h2>
+                    <p>Aperte <kbd>Enter</kbd> ou <kbd>P</kbd> para continuar.</p>
+                    <button class="botao botao-principal" id="btnContinuar">Continuar</button>
+                    <button class="botao" id="btnSairPausa">Voltar ao menu</button>
+                </div>
             </section>
 
             <section class="tela tela-escura" id="telaFim" hidden>
-                <h2 class="titulo-tela">Fim de jogo</h2>
-                <p class="pontuacao-final">Você fez <strong id="pontosFinais">0</strong> pontos</p>
-                <p id="msgRanking" role="status"></p>
-                <form id="formRanking" class="form-ranking" hidden>
-                    <label for="nomeJogador">Seu nome (até 10 letras)</label>
-                    <div class="linha-form">
-                        <input type="text" id="nomeJogador" maxlength="10" autocomplete="off" placeholder="Ex.: Pipoca">
-                        <button type="submit" class="botao botao-principal">Salvar</button>
+                <div class="conteudo">
+                    <h2 class="titulo-tela">Fim de jogo</h2>
+                    <p class="pontuacao-final">Você fez <strong id="pontosFinais">0</strong> pontos</p>
+                    <p id="msgRanking" role="status"></p>
+                    <form id="formRanking" class="form-ranking" hidden>
+                        <label for="nomeJogador">Seu nome (até 10 letras)</label>
+                        <div class="linha-form">
+                            <input type="text" id="nomeJogador" maxlength="10" autocomplete="off" placeholder="Ex.: Pipoca">
+                            <button type="submit" class="botao botao-principal">Salvar</button>
+                        </div>
+                    </form>
+                    <div class="caixa">
+                        <h2>Top 5</h2>
+                        <ol class="ranking" id="rankingFim"></ol>
                     </div>
-                </form>
-                <div class="caixa">
-                    <h2>Top 5</h2>
-                    <ol class="ranking" id="rankingFim"></ol>
+                    <button class="botao botao-principal" id="btnJogarNovamente">Jogar de novo</button>
+                    <button class="botao" id="btnMenu">Menu</button>
                 </div>
-                <button class="botao botao-principal" id="btnJogarNovamente">Jogar de novo</button>
-                <button class="botao" id="btnMenu">Menu</button>
             </section>
-        </div>
-        </div>
 
-        <div class="barra-controles">
-            <button class="botao botao-pequeno" id="btnSom" aria-pressed="true">🔊 Som: ligado</button>
-            <button class="botao botao-pequeno" id="btnPausar" disabled>Pausar (Enter)</button>
-            <button class="botao botao-pequeno" id="btnTelaCheia">⛶ Tela cheia (F)</button>
+            <div class="barra-controles">
+                <button class="botao botao-pequeno" id="btnSom" aria-pressed="true">🔊 Som: ligado</button>
+                <button class="botao botao-pequeno" id="btnPausar" disabled>Pausar (Enter)</button>
+                <button class="botao botao-pequeno" id="btnTelaCheia">⛶ Tela cheia (F)</button>
+            </div>
         </div>
-        <p class="aviso-teclado">Este jogo é controlado pelo teclado. Jogue num computador.</p>
-
-        <footer class="rodape">
-            Projeto de extensão GameDev Web - UNISUAM - 2026 · Imagens e sons originais, feitos para o projeto
-        </footer>
     </main>
 
     <script src="js/teclado.js"></script>

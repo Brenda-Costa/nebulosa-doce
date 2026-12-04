@@ -10,7 +10,7 @@ function Nave(contexto, teclado, imagem) {
     this.altura = this.sheet.altura;
     this.x = LARGURA_JOGO / 2 - this.largura / 2;
     this.y = ALTURA_JOGO - this.altura - 30;
-    this.velocidade = 280;
+    this.velocidade = 280 * Math.sqrt(Math.max(1, LARGURA_JOGO / 480));
     this.vidas = 3;
     this.invencivel = 1.5;
     this.duploRestante = 0;

@@ -156,11 +156,12 @@ def main():
         limites = {}
         for tecla, expr in (("ArrowLeft", "jogo.nave.x"), ("ArrowRight", "jogo.nave.x"),
                             ("ArrowUp", "jogo.nave.y"), ("ArrowDown", "jogo.nave.y")):
-            segurar(n, tecla, 2.2)
+            segurar(n, tecla, 4.0)
             limites[tecla] = round(n.js(expr))
-        ok = limites == {"ArrowLeft": 0, "ArrowRight": 480 - 64, "ArrowUp": 40, "ArrowDown": 640 - 64}
-        registrar("Limites da tela", "Segurar cada seta por 2,2 s até a borda",
-                  "x entre 0 e 416; y entre 40 (abaixo do painel) e 576",
+        area = n.js("[LARGURA_JOGO, ALTURA_JOGO]")
+        ok = limites == {"ArrowLeft": 0, "ArrowRight": area[0] - 64, "ArrowUp": 40, "ArrowDown": area[1] - 64}
+        registrar("Limites da tela", "Segurar cada seta por 4 s até a borda",
+                  f"Área do jogo nesta tela: {area[0]} x {area[1]}. x entre 0 e {area[0] - 64}; y entre 40 (abaixo do painel) e {area[1] - 64}",
                   f"esquerda x={limites['ArrowLeft']}, direita x={limites['ArrowRight']}, "
                   f"cima y={limites['ArrowUp']}, baixo y={limites['ArrowDown']}", ok)
 
@@ -174,10 +175,11 @@ def main():
         dt = time.time() - t0
         n.tecla("ArrowRight", "keyUp")
         vel = (x1 - x0) / 0.5
+        vel_esperada = n.js("jogo.nave.velocidade")
         registrar("Velocidade da nave (sem loop duplicado)",
                   "Segurar a seta direita por 0,5 s e medir quanto a nave andou",
-                  "Cerca de 280 px/s (com dois loops seria o dobro)",
-                  f"{vel:.0f} px/s", 200 <= vel <= 330)
+                  f"Cerca de {vel_esperada:.0f} px/s, a velocidade definida para esta largura de tela (com dois loops seria o dobro)",
+                  f"{vel:.0f} px/s", abs(vel - vel_esperada) <= vel_esperada * 0.18)
 
         # ---------- 5. tiro e remoção dos tiros ----------
         n.js("jogo.nave.x = 208; true")
@@ -346,11 +348,12 @@ def main():
                   f"duração {trilha[0]:.1f} s, loop={trilha[1]}", trilha[0] > 15 and trilha[1] is True)
 
         # ---------- 12. jogo em execução de verdade (piloto pelas setas) ----------
-        n.js("jogo.nave.invencivel = 0; jogo.tempoInimigo = 0.5; jogo.tempoPowerUp = 25; true")
+        n.js("jogo.nave.invencivel = 0; jogo.nave.vidas = 9; jogo.tempoInimigo = 0.5; jogo.tempoPowerUp = 25; true")
         piloto_automatico(n, 12)
-        foto(n, "09_jogo_em_execucao.png")
         e = n.js("[jogo.pontos, jogo.nave.vidas, jogo.nivel]")
-        registrar("Partida jogada pelas setas e Espaço", "Jogar 12 s movendo a nave até as nuvens e atirando",
+        n.js("jogo.nave.vidas = 3; true")
+        foto(n, "09_jogo_em_execucao.png")
+        registrar("Partida jogada pelas setas e Espaço", "Jogar 12 s movendo a nave até as nuvens e atirando (o piloto automático bate nas nuvens, então a nave começa com vidas extras só neste teste)",
                   "Pontos sobem com os acertos; painel mostra vidas, pontos e nível",
                   f"pontos={e[0]}, vidas={e[1]}, nível={e[2]}", e[0] > 0)
 
@@ -441,7 +444,7 @@ def main():
                   "Pontos 0, 3 vidas, sem power-up, sem objetos da partida anterior e um loop só",
                   f"estado={e[0]}, pontos={e[1]}, vidas={e[2]}, duplo={e[3]}, objetos antigos={e[4]}, "
                   f"processamentos={e[5]}, velocidade={vel:.0f} px/s",
-                  e[:5] == ["jogando", 0, 3, 0, 0] and e[5] == 2 and 200 <= vel <= 330)
+                  e[:5] == ["jogando", 0, 3, 0, 0] and e[5] == 2 and abs(vel - vel_esperada) <= vel_esperada * 0.18)
         n.apertar("p")
         time.sleep(0.2)
         pp = n.js("jogo.estado")
@@ -454,7 +457,7 @@ def main():
         registrar("Renderização nítida (melhoria nossa)", "Comparar os pixels do canvas com o tamanho dele na tela",
                   "Canvas com a mesma quantidade de pixels que ocupa na tela (sem esticar)",
                   f"canvas {res[0]} px de largura; na tela {res[1]:.0f} px x densidade {res[2]}",
-                  abs(res[0] - max(480, round(res[1] * res[2]))) <= 1)
+                  abs(res[0] - round(res[1] * res[2])) <= 1)
 
         # ---------- 16. sem erros no console ----------
         erros = n.erros_console()
@@ -464,11 +467,12 @@ def main():
         # ---------- 17. telas menores ----------
         n.tamanho(390, 844)
         n.abrir(URL, 2)
-        larg = n.js("document.getElementById('moldura').getBoundingClientRect().width")
+        caixa = n.js("[document.getElementById('moldura').getBoundingClientRect().width, document.getElementById('moldura').getBoundingClientRect().height, LARGURA_JOGO, ALTURA_JOGO]")
         n.print(os.path.join(PASTA, "12_tela_celular.png"))
-        registrar("Adaptação a telas menores (melhoria nossa)", "Abrir com a tela de 390 x 844 px",
-                  "O jogo cabe na largura e mantém a proporção 3:4", f"largura da área do jogo = {larg:.0f} px",
-                  larg <= 390)
+        registrar("Jogo na tela inteira, também no celular (melhoria nossa)", "Abrir com a tela de 390 x 844 px",
+                  "O jogo ocupa a tela toda (390 x 844) e a área do jogo se adapta ao formato",
+                  f"jogo ocupa {caixa[0]:.0f} x {caixa[1]:.0f} px; área do jogo {caixa[2]} x {caixa[3]}",
+                  round(caixa[0]) == 390 and round(caixa[1]) == 844)
     finally:
         n.fechar()
 

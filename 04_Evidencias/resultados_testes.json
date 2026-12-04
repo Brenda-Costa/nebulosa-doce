@@ -1,5 +1,5 @@
 {
-  "data": "04/12/2026 20:45",
+  "data": "04/12/2026 20:55",
   "navegador": "Microsoft Edge (headless)",
   "testes": [
     {
@@ -27,21 +27,21 @@
       "funcionalidade": "Movimento nos 4 sentidos",
       "procedimento": "Segurar cada seta por 0,25 s",
       "esperado": "Esquerda/direita mudam o X; cima/baixo mudam o Y",
-      "observado": "deslocamentos (x, y): Left [-70, 0], Right [70, 0], Up [0, -70], Down [0, 72]",
+      "observado": "deslocamentos (x, y): Left [-99, 0], Right [99, 0], Up [0, -99], Down [0, 99]",
       "situacao": "Aprovado"
     },
     {
       "funcionalidade": "Limites da tela",
-      "procedimento": "Segurar cada seta por 2,2 s até a borda",
-      "esperado": "x entre 0 e 416; y entre 40 (abaixo do painel) e 576",
-      "observado": "esquerda x=0, direita x=416, cima y=40, baixo y=576",
+      "procedimento": "Segurar cada seta por 4 s até a borda",
+      "esperado": "Área do jogo nesta tela: 953 x 640. x entre 0 e 889; y entre 40 (abaixo do painel) e 576",
+      "observado": "esquerda x=0, direita x=889, cima y=40, baixo y=576",
       "situacao": "Aprovado"
     },
     {
       "funcionalidade": "Velocidade da nave (sem loop duplicado)",
       "procedimento": "Segurar a seta direita por 0,5 s e medir quanto a nave andou",
-      "esperado": "Cerca de 280 px/s (com dois loops seria o dobro)",
-      "observado": "280 px/s",
+      "esperado": "Cerca de 395 px/s, a velocidade definida para esta largura de tela (com dois loops seria o dobro)",
+      "observado": "394 px/s",
       "situacao": "Aprovado"
     },
     {
@@ -97,7 +97,7 @@
       "funcionalidade": "Fundo com parallax",
       "procedimento": "Medir quanto cada camada do fundo andou em 1 s",
       "esperado": "4 camadas em velocidades diferentes (estrelas < nuvens < arco-íris < doces)",
-      "observado": "camadas andaram 25, 57, 89 e 152 px",
+      "observado": "camadas andaram 27, 61, 95 e 162 px",
       "situacao": "Aprovado"
     },
     {
@@ -118,7 +118,7 @@
       "funcionalidade": "Pausa (Enter)",
       "procedimento": "Apertar Enter, esperar 2 s",
       "esperado": "Tela de pausa; nada se move e o tempo do power-up não diminui",
-      "observado": "estado=pausado; tempo do power-up 8.46 s -> 8.46 s após 2 s",
+      "observado": "estado=pausado; tempo do power-up 8.39 s -> 8.39 s após 2 s",
       "situacao": "Aprovado"
     },
     {
@@ -151,23 +151,23 @@
     },
     {
       "funcionalidade": "Partida jogada pelas setas e Espaço",
-      "procedimento": "Jogar 12 s movendo a nave até as nuvens e atirando",
+      "procedimento": "Jogar 12 s movendo a nave até as nuvens e atirando (o piloto automático bate nas nuvens, então a nave começa com vidas extras só neste teste)",
       "esperado": "Pontos sobem com os acertos; painel mostra vidas, pontos e nível",
-      "observado": "pontos=200, vidas=1, nível=3",
+      "observado": "pontos=100, vidas=6, nível=3",
       "situacao": "Aprovado"
     },
     {
       "funcionalidade": "Velocidade aumenta com o tempo (melhoria nossa)",
       "procedimento": "Comparar a velocidade do jogo com 3 s de diferença",
       "esperado": "Multiplicador sobe 0,012 por segundo vivo",
-      "observado": "aos 47.7 s: 1.572x; aos 50.7 s: 1.608x",
+      "observado": "aos 55.0 s: 1.660x; aos 58.0 s: 1.696x",
       "situacao": "Aprovado"
     },
     {
       "funcionalidade": "Céu diferente a cada nível (melhoria nossa)",
       "procedimento": "Adiantar o tempo vivo para 61 s",
       "esperado": "Nível 4, céu 'Céu de Algodão' (azul) com arco-íris aparecendo",
-      "observado": "nível=4, céu='Céu de Algodão', cor do topo=[131, 196, 250], arco-íris=0.59",
+      "observado": "nível=4, céu='Céu de Algodão', cor do topo=[130, 196, 250], arco-íris=0.59",
       "situacao": "Aprovado"
     },
     {
@@ -181,7 +181,7 @@
       "funcionalidade": "Ranking: salvar e tratar o nome",
       "procedimento": "Digitar '<b>Ana</b>' e apertar Enter 2 vezes",
       "esperado": "Salva 1 registro só, sem os símbolos < e > (o nome não vira código)",
-      "observado": "registros: 1; nome salvo: 'bAna/b'; pontos: 200 (partida: 200)",
+      "observado": "registros: 1; nome salvo: 'bAna/b'; pontos: 100 (partida: 100)",
       "situacao": "Aprovado"
     },
     {
@@ -195,7 +195,7 @@
       "funcionalidade": "Ranking: só os 5 melhores",
       "procedimento": "Adicionar mais 7 pontuações pelo console",
       "esperado": "Lista com 5 registros, do maior para o menor",
-      "observado": "pontos guardados: [900, 700, 400, 200, 120]",
+      "observado": "pontos guardados: [900, 700, 400, 120, 100]",
       "situacao": "Aprovado"
     },
     {
@@ -209,7 +209,7 @@
       "funcionalidade": "Reiniciar a partida",
       "procedimento": "Clicar em 'Jogar de novo' depois do Game Over",
       "esperado": "Pontos 0, 3 vidas, sem power-up, sem objetos da partida anterior e um loop só",
-      "observado": "estado=jogando, pontos=0, vidas=3, duplo=0, objetos antigos=0, processamentos=2, velocidade=280 px/s",
+      "observado": "estado=jogando, pontos=0, vidas=3, duplo=0, objetos antigos=0, processamentos=2, velocidade=395 px/s",
       "situacao": "Aprovado"
     },
     {
@@ -223,7 +223,7 @@
       "funcionalidade": "Renderização nítida (melhoria nossa)",
       "procedimento": "Comparar os pixels do canvas com o tamanho dele na tela",
       "esperado": "Canvas com a mesma quantidade de pixels que ocupa na tela (sem esticar)",
-      "observado": "canvas 551 px de largura; na tela 551 px x densidade 1",
+      "observado": "canvas 1280 px de largura; na tela 1280 px x densidade 1",
       "situacao": "Aprovado"
     },
     {
@@ -234,10 +234,10 @@
       "situacao": "Aprovado"
     },
     {
-      "funcionalidade": "Adaptação a telas menores (melhoria nossa)",
+      "funcionalidade": "Jogo na tela inteira, também no celular (melhoria nossa)",
       "procedimento": "Abrir com a tela de 390 x 844 px",
-      "esperado": "O jogo cabe na largura e mantém a proporção 3:4",
-      "observado": "largura da área do jogo = 360 px",
+      "esperado": "O jogo ocupa a tela toda (390 x 844) e a área do jogo se adapta ao formato",
+      "observado": "jogo ocupa 390 x 844 px; área do jogo 360 x 779",
       "situacao": "Aprovado"
     }
   ]

@@ -53,13 +53,13 @@ Painel.prototype = {
             ctx.lineWidth = 6;
             ctx.strokeStyle = '#2b2233';
             ctx.font = '700 34px Fredoka, "Trebuchet MS", sans-serif';
-            ctx.strokeText('Nível ' + jogo.nivel, largura / 2, 250);
+            ctx.strokeText('Nível ' + jogo.nivel, largura / 2, ALTURA_JOGO * 0.39);
             ctx.fillStyle = '#ffffff';
-            ctx.fillText('Nível ' + jogo.nivel, largura / 2, 250);
+            ctx.fillText('Nível ' + jogo.nivel, largura / 2, ALTURA_JOGO * 0.39);
             ctx.font = '700 22px Fredoka, "Trebuchet MS", sans-serif';
-            ctx.strokeText(tema.nome, largura / 2, 286);
+            ctx.strokeText(tema.nome, largura / 2, ALTURA_JOGO * 0.39 + 36);
             ctx.fillStyle = '#ff8fc0';
-            ctx.fillText(tema.nome, largura / 2, 286);
+            ctx.fillText(tema.nome, largura / 2, ALTURA_JOGO * 0.39 + 36);
             ctx.globalAlpha = 1;
         }
         ctx.restore();
