@@ -6,7 +6,7 @@ Na Aula 10 o professor mostrou o projeto completo "GameDev Space Shooter". A nos
 
 | Recurso do jogo do professor | No Nebulosa Doce | Arquivo |
 |---|---|---|
-| Canvas 500 x 500 | Canvas 480 x 640 (vertical), com resolução ajustada à tela | `index.html`, `game.js` |
+| Canvas 500 x 500 | Canvas que ocupa a tela inteira; a área do jogo se adapta ao formato da tela | `index.html`, `game.js` |
 | Tela de carregamento com barra | Sim, conta imagens e sons | `game.js` (`carregarTudo`) |
 | Tela inicial e botão Jogar | Sim, com história, instruções e Top 5 | `index.html` |
 | Nave nos eixos X e Y | Sim (setas ou W A S D) | `nave.js` |
@@ -26,5 +26,5 @@ Na Aula 10 o professor mostrou o projeto completo "GameDev Space Shooter". A nos
 - O jogo fica mais rápido a cada segundo de sobrevivência, e a cada 20 s sobe um nível, com céu de outra cor (noite, aurora, pôr do sol, céu de algodão, arco-íris...).
 - Indicador do tempo restante do Power-Up.
 - Botão para ligar e desligar o som (a escolha fica salva).
-- A tela se adapta a vários tamanhos e o canvas desenha na resolução real do monitor, para a imagem ficar nítida.
+- O jogo ocupa a tela inteira, no computador e no celular, e tem botão de tela cheia (tecla F). O canvas desenha na resolução real do monitor, para a imagem ficar nítida.
 - A tecla H mostra as hitboxes.

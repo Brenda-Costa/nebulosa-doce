@@ -30,14 +30,15 @@ CODIGOS = [
     ("/01_Jogo_Final/style.css", 1, 60, "11_codigo_css.png"),
     ("/01_Jogo_Final/js/animacao.js", 37, 94, "12_codigo_js_game_loop.png"),
     ("/01_Jogo_Final/js/colisor.js", 1, 68, "13_codigo_js_colisor_aabb.png"),
-    ("/01_Jogo_Final/js/nave.js", 1, 58, "14_codigo_js_nave.png"),
-    ("/01_Jogo_Final/js/nave.js", 58, 115, "15_codigo_js_nave_disparo_duplo.png"),
-    ("/01_Jogo_Final/js/powerup.js", 1, 51, "16_codigo_js_powerup.png"),
-    ("/01_Jogo_Final/js/fundo.js", 1, 60, "17_codigo_js_fundo_parallax.png"),
-    ("/01_Jogo_Final/js/spritesheet.js", 1, 44, "18_codigo_js_spritesheet.png"),
+    ("/01_Jogo_Final/js/nave.js", 1, 57, "14_codigo_js_nave.png"),
+    ("/01_Jogo_Final/js/nave.js", 57, 113, "15_codigo_js_nave_disparo_duplo.png"),
+    ("/01_Jogo_Final/js/powerup.js", 1, 50, "16_codigo_js_powerup.png"),
+    ("/01_Jogo_Final/js/fundo.js", 1, 49, "17_codigo_js_fundo_parallax.png"),
+    ("/01_Jogo_Final/js/spritesheet.js", 1, 42, "18_codigo_js_spritesheet.png"),
     ("/01_Jogo_Final/js/ranking.js", 1, 60, "19_codigo_js_ranking.png"),
     ("/02_Exercicios_das_Aulas/Aula02_Bandeira_do_Brasil/bandeira-brasil.js", 1, 47, "20_codigo_aula02_bandeira.png"),
     ("/02_Exercicios_das_Aulas/Aula08_Fundo_Animado_e_Disparos/fundo.js", 1, 21, "21_codigo_aula08_fundo.png"),
+    ("/01_Jogo_Final/js/game.js", 1, 35, "22_codigo_js_tela_inteira.png"),
 ]
 
 

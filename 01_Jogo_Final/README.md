@@ -14,12 +14,14 @@ Para jogar no computador, abra `index.html` no navegador (Chrome, Edge ou Firefo
 | Espaço | atirar |
 | Enter ou P | pausar e continuar |
 | H | mostrar e esconder as hitboxes |
+| F | tela cheia |
 
 - **Nuvem cinza:** 1 tiro, vale 10 pontos.
 - **Nuvem roxa (de trovão):** 2 tiros, vale 20 pontos e desce em zigue-zague.
 - **Batida em nuvem:** a nave perde 1 vida (são 3) e fica 2 s piscando, sem levar dano.
 - **Coração-estrela:** disparo duplo por 10 s.
 - **Nível:** a cada 20 s vivo o nível sobe, o céu muda de cor e tudo fica um pouco mais rápido.
+- **Tela inteira:** o jogo ocupa a janela toda e se adapta ao formato da tela (deitado no computador, em pé no celular).
 - **Ranking:** no fim da partida, se a pontuação entrar no Top 5, você digita o nome (até 10 letras). O ranking fica salvo no navegador (localStorage).
 
 ## Organização
